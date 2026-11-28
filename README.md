@@ -6,6 +6,22 @@ This repository holds only listing material: install snippets, logos and
 copies of each server's `server.json`. The server code is not here.
 Maintained by [Kromatic](https://kromatic.com).
 
+## North star
+
+This repository exists to help developers and founders find and use Kromatic's Neumann, Fermi and Krobot MCP servers, and to show Kromatic's methods at work. It is open source and holds only listing material (install snippets, logos, `server.json` copies). Success means more people connect a server, find it genuinely useful, and follow the links back to kromatic.com (the per-server docs pages, a free Kromatic account, The Real Startup Book).
+
+**In scope:**
+- Keeping install snippets, descriptions, `server.json` copies and links accurate and working.
+- Keeping the kromatic.com links clear and measured (the UTM-tagged docs links).
+- Small improvements that make a server easier to understand, install and try.
+
+**Not goals:**
+- Server code, which is not in this repository.
+- Pricing or product changes; this repository only reflects them.
+- Promotion that is not genuinely useful to developers.
+
+Status: maintenance. Changes should keep it healthy or improve the lead path.
+
 ## Quick start
 
 No API key is needed to start: each server has a free tier without sign-in.
