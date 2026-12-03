@@ -7,6 +7,14 @@ listing material, not the servers themselves.
 
 ## Unreleased
 
+### Added
+
+- A `release` workflow that creates a GitHub Release for every `vX.Y.Z` tag,
+  with that version's CHANGELOG section as the notes, and
+  `scripts/release_notes.py`, which extracts the section. The workflow fails
+  when the version has no CHANGELOG section, so a release is never created
+  without notes.
+
 ### Changed
 
 - The CI job now reports as `CI Required`, the status check name the
