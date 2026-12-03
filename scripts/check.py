@@ -8,7 +8,9 @@ Offline (default):
   - each server.json/<server>.json has a matching name and a streamable-http
     remote whose URL equals the gemini-extension.json URL;
   - the README mentions every MCP URL;
-  - the CHANGELOG has an entry for the manifest's version;
+  - the CHANGELOG has an entry for the manifest's version, and
+    scripts/release_notes.py extracts a non-empty section for it (and refuses
+    a missing or empty section), as the release workflow needs;
   - every icon is a PNG of the documented size.
 
 With --live, also compares each server.json/<server>.json with the MCP
@@ -27,6 +29,8 @@ import struct
 import sys
 import urllib.request
 from pathlib import Path
+
+import release_notes
 
 ROOT = Path(__file__).resolve().parent.parent
 SERVERS = ("neumann", "fermi", "krobot")
@@ -126,6 +130,21 @@ def main(argv: list[str]) -> int:
             fail(f"CHANGELOG.md has no entry for {version}")
         else:
             ok(f"CHANGELOG.md has an entry for {version}")
+        try:
+            release_notes.section(changelog, f"v{version}")
+            ok(f"release notes extract for v{version}")
+        except release_notes.NoSection as exc:
+            fail(f"release notes for v{version}: {exc}")
+        refused = len(failures)
+        for sample, what in (("## 9.9.9\n\n- x\n", "a missing section"),
+                             ("## 9.9.8\n\n## 9.9.7\n- x\n", "an empty section")):
+            try:
+                release_notes.section(sample, "9.9.8")
+                fail(f"release_notes.py accepted {what}")
+            except release_notes.NoSection:
+                pass
+        if len(failures) == refused:
+            ok("release_notes.py refuses missing and empty sections")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     servers = (ext or {}).get("mcpServers", {})

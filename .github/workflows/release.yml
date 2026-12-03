@@ -1,0 +1,53 @@
+name: release
+
+# Creates a GitHub Release for every vX.Y.Z tag, with the tag's CHANGELOG.md
+# section as the notes. This repository publishes no package, so creating the
+# release is the whole job. Modelled on athenaeum's `github-release` job.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write  # create the release for the pushed tag
+
+jobs:
+  github-release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Fails (exit 1) when CHANGELOG.md has no section for the tag, or the
+      # section is empty, so a release is never created without notes. Runs
+      # before the existence probe so a missing section is always reported.
+      - name: Extract release notes from CHANGELOG.md
+        run: python3 scripts/release_notes.py "$GITHUB_REF_NAME" --output "$RUNNER_TEMP/release-notes.md"
+
+      # Idempotent: a release may already have been created by hand with
+      # `gh release create`. The probe tells a true 404 (no release yet, so
+      # create it) from other failures (auth, 5xx), which fail the job rather
+      # than risk a duplicate release on unknown state.
+      - name: Create GitHub Release (skip if it already exists)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          probe_err=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${GITHUB_REF_NAME}" --silent 2>&1)
+          probe_rc=$?
+          set -e
+          if [ "$probe_rc" -eq 0 ]; then
+            echo "Release $GITHUB_REF_NAME already exists; skipping."
+            exit 0
+          fi
+          if ! printf '%s\n' "$probe_err" | grep -q "HTTP 404"; then
+            echo "::error::Release existence probe for $GITHUB_REF_NAME failed with a non-404 error; refusing to create a release on unknown state. Probe output: $probe_err"
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file "$RUNNER_TEMP/release-notes.md"

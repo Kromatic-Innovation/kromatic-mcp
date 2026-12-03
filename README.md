@@ -212,7 +212,9 @@ itself (see `server.json/`).
 - MINOR: a server is added.
 - PATCH: wording, logos or refreshed `server.json` copies.
 
-Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Changes are listed in [CHANGELOG.md](CHANGELOG.md). Every `vX.Y.Z` tag also
+gets a GitHub Release whose notes are that version's CHANGELOG section, so
+each tag needs a CHANGELOG entry before it is pushed.
 
 ### What the version promises, and what it does not
 
@@ -236,6 +238,8 @@ Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 | `server.json/<server>.json` | Copies of each server's MCP Registry entry; see [`server.json/README.md`](server.json/README.md) for where they came from. |
 | `logos/<server>-256.png`, `logos/<server>-512.png` | Logos for directory listings. |
 | `cline/<server>-400.png` | 400x400 icons for the Cline MCP marketplace. |
+| `scripts/release_notes.py` | Prints one version's CHANGELOG section; the release workflow uses it as the GitHub Release notes. |
+| `.github/workflows/release.yml` | Creates a GitHub Release for every `v*` tag, and fails if the version has no CHANGELOG section. |
 | `scripts/check.py` | Consistency check run in CI: valid JSON, matching URLs across the manifests and README, and (with `--live`) drift against the MCP Registry and the README's prices and free-tier figures against what each server says live. |
 
 The `server.json/` folder is named for the file each server publishes. It is
