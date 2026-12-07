@@ -19,6 +19,12 @@ listing material, not the servers themselves.
 
 - The CI job now reports as `CI Required`, the status check name the
   organisation requires on `main`.
+- Refreshed the `server.json/` copies of Neumann (0.2.135) and Fermi (1.2.31)
+  from the MCP Registry, and reworded the README's Neumann free-tier and
+  credit figures to match what the server now says (the limits are
+  unchanged; the starting 5 credits apply to an account created with an API
+  key, which has no free daily runs). The weekly registry drift check was
+  red on both.
 
 ## 1.0.0 - 2026-11-12
 
