@@ -18,6 +18,11 @@ listing material, not the servers themselves.
   `CI Required` reports for queued PRs once `develop` requires a merge queue.
   `scripts/check.py` checks that the trigger is present and that the workflow
   reads no pull-request-only context.
+- A `promote-main` workflow (`workflow_dispatch` only) that fast-forwards
+  `main` to `develop` once `CI Required` is green on the promoted commit. It is
+  a byte copy of the organisation template used by
+  Kromatic-Innovation/athenaeum-witness; `main`'s ruleset refuses a direct ref
+  update, so promotion needs it.
 
 ### Changed
 
