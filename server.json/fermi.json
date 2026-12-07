@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Kromatic-Innovation/fermi",
   "description": "Calibrated probability ranges for forecasting questions, with the assumptions behind them.",
-  "version": "1.1.0",
+  "version": "1.2.31",
   "remotes": [
     {
       "type": "streamable-http",

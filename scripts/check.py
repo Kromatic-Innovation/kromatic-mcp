@@ -43,14 +43,16 @@ DROPPED = {"fermi": {"repository"}}
 # whitespace collapsed.
 PRICE_FACTS = {
     "neumann": [
-        ("3 free runs per UTC day, each with at most 1,000 trials and 20 nodes",
-         "3 free runs per UTC day, each with at most 1,000 trials and 20 nodes"),
-        ("10 free runs per UTC day, each with at most 10,000 trials and 50 nodes",
-         "10 free runs per UTC day, each with at most 10,000 trials and 50 nodes"),
+        ("3 free runs per UTC day, each model up to 1,000 trials and 20 nodes",
+         "3 free runs per UTC day, each model up to 1,000 trials and 20 nodes"),
+        ("10 free runs per UTC day of your own",
+         "10 free runs per UTC day of your own"),
+        ("at most 10,000 trials, and at most 50 nodes",
+         "at most 10,000 trials, and at most 50 nodes"),
         ("a run costs 1 credit (small) or 5 (large), currently $0.50 per credit",
          "a run costs 1 credit (small) or 5 (large), currently $0.50 per credit"),
-        ("a new account starts with 5 free credits",
-         "a new account starts with 5 free credits"),
+        ("starts with 5 free credits, but it has no free daily runs",
+         "starts with 5 free credits, but it has no free daily runs"),
     ],
     "fermi": [
         ("3 free tier-1 estimates per UTC day", "3 free tier-1 estimates per UTC day"),

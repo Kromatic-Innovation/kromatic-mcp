@@ -62,11 +62,13 @@ of outcomes and their odds instead of one guessed number: project cost and
 budget estimates, schedules and delivery dates, capacity and staffing, revenue
 and growth, and investment returns such as NPV, IRR and payback.
 
-**Free tier, no sign-in:** 3 free runs per UTC day, each with at most 1,000
+**Free tier, no sign-in:** 3 free runs per UTC day, each model up to 1,000
 trials and 20 nodes. Signed in with a free Kromatic account, you get 10 free
-runs per UTC day, each with at most 10,000 trials and 50 nodes. With an
-account, a run costs 1 credit (small) or 5 (large), currently $0.50 per
-credit, and a new account starts with 5 free credits. Current price:
+runs per UTC day of your own; each free run has at most 10,000 trials, and at
+most 50 nodes. Once the day's free runs are gone, or for a model too large to
+run free, a run costs 1 credit (small) or 5 (large), currently $0.50 per
+credit. An account created with an API key starts with 5 free credits, but it
+has no free daily runs. Current price:
 https://neumann.kromatic.com/billing/pricing
 
 Cline (`cline_mcp_settings.json`):
