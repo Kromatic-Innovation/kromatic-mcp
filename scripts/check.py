@@ -11,7 +11,11 @@ Offline (default):
   - the CHANGELOG has an entry for the manifest's version, and
     scripts/release_notes.py extracts a non-empty section for it (and refuses
     a missing or empty section), as the release workflow needs;
-  - every icon is a PNG of the documented size.
+  - every icon is a PNG of the documented size;
+  - .github/workflows/check.yml, which produces the required `CI Required`
+    check, also runs on merge-queue batches (`merge_group`, type
+    `checks_requested`), has no trigger-level path filter, and reads no
+    pull-request-only context, so the check reports on every queued batch.
 
 With --live, also compares each server.json/<server>.json with the MCP
 Registry's latest entry (ignoring fields the README says were dropped), and
@@ -117,6 +121,34 @@ def png_size(path: Path) -> tuple[int, int] | None:
     return struct.unpack(">II", data[16:24])
 
 
+# Context a merge_group event does not carry. A step that needs one of these
+# must be guarded with `github.event_name != 'merge_group'`.
+PR_ONLY_CONTEXT = ("github.head_ref", "github.base_ref", "github.event.pull_request",
+                   "github.event.number")
+
+
+def check_ci_workflow(text: str) -> list[str]:
+    """Return the problems that would stop `CI Required` reporting in a merge queue."""
+    problems = []
+    on_block = re.search(r"^on:\n((?:[ #].*\n|\n)*)", text, re.M)
+    on_text = on_block.group(1) if on_block else ""
+    trigger = re.search(r"^  merge_group:\n((?:    .*\n)*)", on_text, re.M)
+    if not trigger:
+        problems.append("has no merge_group trigger")
+    elif not re.search(r"types:\s*\[\s*checks_requested\s*\]", trigger.group(1)):
+        problems.append("merge_group trigger does not declare types: [checks_requested]")
+    if re.search(r"^\s+paths(-ignore)?:", on_text, re.M):
+        problems.append("on: block has a paths filter, so CI Required would not always report")
+    if not re.search(r"^\s+name: CI Required\s*$", text, re.M):
+        problems.append("has no job named CI Required")
+    for ref in PR_ONLY_CONTEXT:
+        if ref in text and "github.event_name != 'merge_group'" not in text:
+            problems.append(f"reads {ref} with no merge_group guard")
+    if re.search(r"^\s+group:.*(head_ref|pull_request\.number|event\.number)", text, re.M):
+        problems.append("concurrency group is keyed on PR-only context")
+    return problems
+
+
 def main(argv: list[str]) -> int:
     live = "--live" in argv
 
@@ -215,6 +247,25 @@ def main(argv: list[str]) -> int:
                 if got != want:
                     fail(f"{folder}/{name} is {got}, expected a {want[0]}x{want[1]} PNG")
     ok("icon sizes checked")
+
+    workflow = ROOT / ".github" / "workflows" / "check.yml"
+    problems = check_ci_workflow(workflow.read_text(encoding="utf-8"))
+    for problem in problems:
+        fail(f".github/workflows/check.yml {problem}")
+    refused = len(failures)
+    bad_samples = (
+        ("on:\n  pull_request:\njobs:\n  c:\n    name: CI Required\n", "no merge_group trigger"),
+        ("on:\n  merge_group:\njobs:\n  c:\n    name: CI Required\n", "no checks_requested type"),
+        ("on:\n  merge_group:\n    types: [checks_requested]\n  pull_request:\n    paths: [x]\n"
+         "jobs:\n  c:\n    name: CI Required\n", "a paths filter"),
+        ("on:\n  merge_group:\n    types: [checks_requested]\njobs:\n  c:\n    name: CI Required\n"
+         "    steps:\n      - run: echo ${{ github.head_ref }}\n", "unguarded PR-only context"),
+    )
+    for sample, what in bad_samples:
+        if not check_ci_workflow(sample):
+            fail(f"check_ci_workflow accepted {what}")
+    if not problems and len(failures) == refused:
+        ok("check.yml reports CI Required on merge_group, and the check refuses bad shapes")
 
     if failures:
         print(f"\n{len(failures)} check(s) failed")

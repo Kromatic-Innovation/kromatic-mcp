@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  # A merge queue on develop tests each batch as a merge_group event, and the
+  # required `CI Required` check must report there or queued PRs wait until
+  # the queue times out.
+  merge_group:
+    types: [checks_requested]
   schedule:
     - cron: "17 6 * * 1"
   workflow_dispatch:
