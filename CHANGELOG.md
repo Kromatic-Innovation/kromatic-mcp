@@ -14,6 +14,11 @@ listing material, not the servers themselves.
   `scripts/release_notes.py`, which extracts the section. The workflow fails
   when the version has no CHANGELOG section, so a release is never created
   without notes.
+- A `promote-main` workflow (`workflow_dispatch` only) that fast-forwards
+  `main` to `develop` once `CI Required` is green on the promoted commit. It is
+  a byte copy of the organisation template used by
+  Kromatic-Innovation/athenaeum-witness; `main`'s ruleset refuses a direct ref
+  update, so promotion needs it.
 
 ### Changed
 
