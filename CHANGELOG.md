@@ -14,6 +14,10 @@ listing material, not the servers themselves.
   `scripts/release_notes.py`, which extracts the section. The workflow fails
   when the version has no CHANGELOG section, so a release is never created
   without notes.
+- The `check` workflow also runs on merge-queue batches (`merge_group`), so
+  `CI Required` reports for queued PRs once `develop` requires a merge queue.
+  `scripts/check.py` checks that the trigger is present and that the workflow
+  reads no pull-request-only context.
 - A `promote-main` workflow (`workflow_dispatch` only) that fast-forwards
   `main` to `develop` once `CI Required` is green on the promoted commit. It is
   a byte copy of the organisation template used by
