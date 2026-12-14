@@ -3,7 +3,7 @@
   "name": "io.github.Kromatic-Innovation/neumann",
   "description": "Monte Carlo ranges for uncertain plans: project cost, budget, timeline, capacity, NPV/IRR/payback.",
   "title": "Neumann",
-  "version": "0.2.135",
+  "version": "0.2.137",
   "websiteUrl": "https://kromatic.com/mcp/neumann",
   "icons": [
     {
