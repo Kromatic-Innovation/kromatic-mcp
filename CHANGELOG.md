@@ -34,6 +34,9 @@ listing material, not the servers themselves.
   unchanged; the starting 5 credits apply to an account created with an API
   key, which has no free daily runs). The weekly registry drift check was
   red on both.
+- Refreshed the `server.json/` copy of Neumann to registry version 0.2.137
+  (published 2026-12-07; only `version` changed). The weekly registry drift
+  check was red on it.
 
 ## 1.0.0 - 2026-11-12
 
