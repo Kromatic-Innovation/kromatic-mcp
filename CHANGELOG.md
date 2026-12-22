@@ -5,7 +5,17 @@ All notable changes to this repository are listed here. The format follows
 rules in the README's Versioning section: they cover this repository's
 listing material, not the servers themselves.
 
-## Unreleased
+## 2.0.0 - 2026-12-22
+
+### Removed
+
+- Fermi. Kromatic no longer runs Fermi as a hosted MCP server, so it is gone
+  from `gemini-extension.json`, the README, `SECURITY.md`, `server.json/`,
+  `logos/`, `cline/` and `scripts/check.py`. Its MCP URL,
+  `https://fermi.kromatic.com/mcp`, now redirects to
+  https://kromatic.com/mcp, and its MCP Registry entry is withdrawn. This is
+  a MAJOR version because a server was removed. If you installed the Gemini
+  extension, update it to drop the Fermi entry.
 
 ### Added
 

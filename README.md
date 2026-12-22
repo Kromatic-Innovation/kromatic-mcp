@@ -1,6 +1,6 @@
 # Kromatic MCP servers
 
-Kromatic runs three remote MCP servers. Each one is hosted by Kromatic and
+Kromatic runs two remote MCP servers. Each one is hosted by Kromatic and
 connects over Streamable HTTP, so there is nothing to install or run locally.
 This repository holds only listing material: install snippets, logos and
 copies of each server's `server.json`. The server code is not here.
@@ -8,7 +8,7 @@ Maintained by [Kromatic](https://kromatic.com).
 
 ## North star
 
-This repository exists to help developers and founders find and use Kromatic's Neumann, Fermi and Krobot MCP servers, and to show Kromatic's methods at work. It is open source and holds only listing material (install snippets, logos, `server.json` copies). Success means more people connect a server, find it genuinely useful, and follow the links back to kromatic.com (the per-server docs pages, a free Kromatic account, The Real Startup Book).
+This repository exists to help developers and founders find and use Kromatic's Neumann and Krobot MCP servers, and to show Kromatic's methods at work. It is open source and holds only listing material (install snippets, logos, `server.json` copies). Success means more people connect a server, find it genuinely useful, and follow the links back to kromatic.com (the per-server docs pages, a free Kromatic account, The Real Startup Book).
 
 **In scope:**
 - Keeping install snippets, descriptions, `server.json` copies and links accurate and working.
@@ -29,10 +29,9 @@ No API key is needed to start: each server has a free tier without sign-in.
 ```sh
 # Claude Code
 claude mcp add --transport http neumann https://neumann.kromatic.com/mcp
-claude mcp add --transport http fermi https://fermi.kromatic.com/mcp
 claude mcp add --transport http krobot https://api.kromatic.com/mcp/krobot
 
-# Gemini CLI (adds all three)
+# Gemini CLI (adds both)
 gemini extensions install https://github.com/Kromatic-Innovation/kromatic-mcp
 ```
 
@@ -41,16 +40,15 @@ For Cline and other clients, use the config blocks under each server below.
 | Server | What it does | MCP URL |
 | --- | --- | --- |
 | [Neumann](#neumann) | Monte Carlo ranges for uncertain plans: project cost, budget, timeline, capacity, NPV/IRR/payback. | `https://neumann.kromatic.com/mcp` |
-| [Fermi](#fermi) | Calibrated probability ranges for forecasting questions, with the assumptions behind them. | `https://fermi.kromatic.com/mcp` |
 | [Krobot](#krobot) | Test demand and willingness to pay before you build; decide whether to keep funding, change or stop. | `https://api.kromatic.com/mcp/krobot` |
 
 The one-line descriptions are each server's own `server.json` description.
 
 The Gemini CLI command installs the
 [`gemini-extension.json`](gemini-extension.json) in this repository, which adds
-all three servers.
+both servers.
 
-The logo images are the Kromatic brand mark. The three servers share it, so
+The logo images are the Kromatic brand mark. The two servers share it, so
 some per-server files are identical.
 
 ## Neumann
@@ -87,35 +85,6 @@ Cline (`cline_mcp_settings.json`):
 Claude Code: `claude mcp add --transport http neumann https://neumann.kromatic.com/mcp`
 
 Docs: https://kromatic.com/mcp/neumann?utm_source=kromatic-mcp-repo&utm_medium=mcp-directory&utm_campaign=neumann
-
-## Fermi
-
-<img src="logos/fermi-256.png" alt="Kromatic logo" width="64" height="64">
-
-Fermi answers forecasting questions with calibrated estimates: how much or how
-many, or whether an event will happen by a date. Each answer is a range plus a
-probability distribution, with the reasoning and assumptions behind it.
-
-**Free tier, no sign-in:** 3 free tier-1 estimates per UTC day. With an
-account, tier 1, 2 and 3 estimates cost 1, 3 and 10 credits at $0.50 per
-credit, and a new account starts with 3 credits.
-
-Cline (`cline_mcp_settings.json`):
-
-```json
-{
-  "mcpServers": {
-    "fermi": {
-      "type": "streamableHttp",
-      "url": "https://fermi.kromatic.com/mcp"
-    }
-  }
-}
-```
-
-Claude Code: `claude mcp add --transport http fermi https://fermi.kromatic.com/mcp`
-
-Docs: https://kromatic.com/mcp/fermi?utm_source=kromatic-mcp-repo&utm_medium=mcp-directory&utm_campaign=fermi
 
 ## Krobot
 
@@ -154,7 +123,7 @@ Docs: https://kromatic.com/mcp/krobot?utm_source=kromatic-mcp-repo&utm_medium=mc
   clients use the same URL with their own config keys (for example `httpUrl`
   in Gemini CLI, or `"type": "http"` in some clients).
 - Prices and limits change. Each server reports the current ones itself:
-  call its `check_account_and_credits` tool (Neumann and Fermi), or read its
+  call its `check_account_and_credits` tool (Neumann), or read its
   instructions when your client connects.
 - Each server's registry entry is in the
   [official MCP Registry](https://registry.modelcontextprotocol.io) under
@@ -168,9 +137,7 @@ Docs: https://kromatic.com/mcp/krobot?utm_source=kromatic-mcp-repo&utm_medium=mc
   server.
 - Privacy and terms: Neumann
   ([privacy](https://neumann.kromatic.com/privacy),
-  [terms](https://neumann.kromatic.com/terms)); Fermi
-  ([privacy](https://fermi.kromatic.com/privacy),
-  [terms](https://fermi.kromatic.com/terms)); Krobot
+  [terms](https://neumann.kromatic.com/terms)); Krobot
   ([privacy](https://kromatic.com/privacy),
   [terms](https://kromatic.com/terms)).
 - No credentials are needed for the free tiers. When you want an account,
@@ -193,10 +160,7 @@ These are hosted services. What you can and cannot rely on today:
 - **What happens to tool inputs:** each privacy policy states its retention
   rules. In short, from those pages as they read on 2026-11-12: Neumann keeps account data until you
   delete the account, and anonymous tool-call results can be fetched for 24
-  hours and are deleted within 30 days. Fermi keeps account data, submitted
-  content and results until you delete the account, and keeps anonymous
-  questions and results without the anonymous fingerprint after 30 days.
-  Krobot's policy (the connector section of the Kromatic privacy page) sets
+  hours and are deleted within 30 days. Krobot's policy (the connector section of the Kromatic privacy page) sets
   no fixed retention limit on tool-call records and keeps them for as long
   as your account exists. You can ask for deletion by email. The policies
   can change, and the linked pages are the full and current terms.
@@ -252,8 +216,8 @@ against the registry). They need Python 3.9+ and no dependencies.
 
 ## Support and contributing
 
-Email innovate@kromatic.com, use each server's `send_feedback` (Neumann,
-Fermi) or `feedback` (Krobot) tool, or open an issue here if a listing detail
+Email innovate@kromatic.com, use each server's `send_feedback` (Neumann)
+or `feedback` (Krobot) tool, or open an issue here if a listing detail
 is wrong or out of date. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
