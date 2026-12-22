@@ -37,10 +37,10 @@ from pathlib import Path
 import release_notes
 
 ROOT = Path(__file__).resolve().parent.parent
-SERVERS = ("neumann", "fermi", "krobot")
+SERVERS = ("neumann", "krobot")
 REGISTRY = "https://registry.modelcontextprotocol.io/v0/servers/{name}/versions/latest"
 # Fields deliberately left out of a copy (see server.json/README.md).
-DROPPED = {"fermi": {"repository"}}
+DROPPED: dict[str, set[str]] = {}
 
 # Each README pricing claim, paired with the wording the server itself uses
 # in its MCP `initialize` instructions. Both sides are compared with
@@ -57,12 +57,6 @@ PRICE_FACTS = {
          "a run costs 1 credit (small) or 5 (large), currently $0.50 per credit"),
         ("starts with 5 free credits, but it has no free daily runs",
          "starts with 5 free credits, but it has no free daily runs"),
-    ],
-    "fermi": [
-        ("3 free tier-1 estimates per UTC day", "3 free tier-1 estimates per UTC day"),
-        ("tier 1, 2 and 3 estimates cost 1, 3 and 10 credits at $0.50 per credit",
-         "tier 1/2/3 costs 1/3/10 credits at $0.50 per credit"),
-        ("a new account starts with 3 credits", "a new account starts with 3 credits"),
     ],
     "krobot": [
         ("browsing, searching and reading need no sign-in",

@@ -13,7 +13,7 @@ We aim to acknowledge reports within three business days.
 - This repository: listing material only (README, manifests, images). The
   most important thing to report here is a wrong or tampered MCP URL, since
   clients install from these files.
-- The servers themselves (`neumann.kromatic.com`, `fermi.kromatic.com`,
+- The servers themselves (`neumann.kromatic.com`,
   `api.kromatic.com/mcp/krobot`) are run by Kromatic, and reports about them
   go to the same address.
 
