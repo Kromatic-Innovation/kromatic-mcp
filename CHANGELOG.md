@@ -5,6 +5,15 @@ All notable changes to this repository are listed here. The format follows
 rules in the README's Versioning section: they cover this repository's
 listing material, not the servers themselves.
 
+## Unreleased
+
+### Changed
+
+- Refreshed the `server.json/` copies from the MCP Registry: Neumann to
+  0.2.140 (only `version` changed) and Krobot to 2.3 (`version`, and the
+  `list_resources` description, which no longer mentions Fermi). Both were
+  published on 2026-12-22. The weekly registry drift check was red on both.
+
 ## 2.0.0 - 2026-12-22
 
 ### Removed
